@@ -1,0 +1,25 @@
+<hibernate-configuration>
+    <session-factory>
+        <!--  ========================================
+                     CONNEXION BASE DE DONNEES
+                     Modifier selon votre environnement local
+                     ========================================  -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/gestion_depenses?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">root</property>
+        <!--  Dialecte MySQL  -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <!--  Auto-créer/mettre à jour les tables  -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <!--  Afficher les requêtes SQL dans la console (pratique pour le debug)  -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        <!--  Pool de connexions basique  -->
+        <property name="hibernate.connection.pool_size">10</property>
+        <!--  Nos entités  -->
+        <mapping class="com.tp.tp_jee.model.Utilisateur"/>
+        <mapping class="com.tp.tp_jee.model.Categorie"/>
+        <mapping class="com.tp.tp_jee.model.Depense"/>
+    </session-factory>
+</hibernate-configuration>
